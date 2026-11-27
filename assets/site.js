@@ -74,9 +74,11 @@ if ($('panel')) {
     if (sess >= 97) setTimeout(() => { sess = 12; $('sessPct').textContent = '12%'; $('sess').style.width = '12%'; }, 1500);
   }
 
+  // ?record turns off the timer so a recording script can call sales itself.
+  window.tillbarDemoSale = sale;
   // Only run while the demo is on screen.
   let timer;
-  new IntersectionObserver(([e]) => {
+  if (!location.search.includes('record')) new IntersectionObserver(([e]) => {
     clearInterval(timer);
     if (e.isIntersecting) { timer = setInterval(sale, 4200); setTimeout(sale, 900); }
   }).observe($('panel'));
