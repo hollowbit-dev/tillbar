@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · Tillbar</title>
+<link rel="icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="assets/icon-256.png" alt=""> Tillbar</a>
+  <nav><a href="faq.html">FAQ</a><a href="./#pricing">Pricing</a><a class="btn small" data-buy href="#">Buy, $9</a></nav>
+</header>
+<main class="page">
+<h1>FAQ</h1>
+
+<h2>What do I need?</h2>
+<p>A Mac on macOS 14 (Sonoma) or later. A Stripe account for revenue. Claude Code signed in, if you want your Claude limits. A GitHub username, if you want stars.</p>
+
+<h2>How do I connect Stripe?</h2>
+<p>Create a <b>restricted key</b> in Stripe with read access to <b>Charges</b> and <b>Subscriptions</b> only, and paste it into Tillbar's settings. Tillbar can't move money or change anything in your account. The key is stored in your Mac's Keychain.</p>
+
+<h2>How does the Claude part work?</h2>
+<p>Tillbar reads the login Claude Code already saved on your Mac and asks Anthropic for your plan's usage, the same numbers <code>/usage</code> shows. macOS asks your permission the first time.</p>
+
+<h2>The first time I open it, macOS says it can't check the app.</h2>
+<p>Tillbar isn't notarized by Apple yet. Right-click Tillbar in Applications, choose <b>Open</b>, then <b>Open</b> again. You only do this once.</p>
+
+<h2>I can't see Tillbar in my menu bar.</h2>
+<p>Your menu bar is probably full, and Tillbar is hiding behind the notch or inside a menu bar manager like Ice or Bartender. Hold <b>⌘ Command</b> and drag it into view, or quit a menu bar app you don't need.</p>
+
+<h2>Can I try it before buying?</h2>
+<p>Yes. Download it and click <b>Try it with demo numbers</b>. Everything works with made-up numbers. Buying unlocks your real data.</p>
+
+<h2>Is it a subscription?</h2>
+<p>No. $9 once, with every update. One key works on up to 3 Macs.</p>
+
+<h2>Can I get a refund?</h2>
+<p>Yes, within 14 days, no questions. Email us and we'll sort it.</p>
+
+<h2>Does it show other currencies?</h2>
+<p>Yes. Tillbar shows the currency you earn most in, and lists any others under it.</p>
+
+<h2>Paddle, Gumroad, Lemon Squeezy?</h2>
+<p>Stripe only for now. Others are on the list. Tell us which you want most.</p>
+</main>
+<footer>
+  <span>© 2026 Tillbar</span>
+  <nav><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="mailto:hollowbitstudio@gmail.com">Support</a></nav>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

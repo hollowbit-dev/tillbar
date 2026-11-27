@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tillbar: your revenue in the Mac menu bar</title>
+<meta name="description" content="Tillbar puts today's Stripe revenue, your Claude limits and your GitHub stars in the Mac menu bar, with a cha-ching on every sale. $9 once.">
+<meta property="og:title" content="Tillbar: your revenue in the Mac menu bar">
+<meta property="og:description" content="Today's revenue, MRR, Claude limits and GitHub stars, one glance away. A cha-ching on every sale. $9 once.">
+<meta property="og:image" content="https://hollowbit.dev/tillbar/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="assets/icon-256.png" alt=""> Tillbar</a>
+  <nav>
+    <a href="faq.html">FAQ</a>
+    <a href="#pricing">Pricing</a>
+    <a class="btn small" data-buy href="#">Buy, $9</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Your revenue,<br>in the menu bar.</h1>
+    <p class="lead">Tillbar shows today's Stripe revenue next to your clock, and plays a cha-ching every time someone pays you. Your Claude limits and GitHub stars are one click away.</p>
+    <div class="cta">
+      <a class="btn" data-buy href="#">Buy Tillbar for $9</a>
+      <a class="btn ghost" data-download href="#">Download</a>
+    </div>
+    <p class="fine">One-time payment · up to 3 Macs · macOS 14 or later · 14-day refund</p>
+
+    <!-- Live demo: a fake menu bar and the real panel layout -->
+    <div class="stage" aria-label="Animated demo of Tillbar">
+      <div class="menubar">
+        <span class="apple"></span><b>Finder</b><span>File</span><span>Edit</span><span>View</span>
+        <div class="right">
+          <span class="till" id="till"><i class="bars"></i><span id="tillValue">$142</span></span>
+          <span>Wi‑Fi</span><span id="clock">21:40</span>
+        </div>
+      </div>
+      <div class="panel" id="panel">
+        <div class="label">Revenue</div>
+        <div class="big" id="today">$142</div>
+        <div class="muted">today</div>
+        <div class="stats">
+          <div><b id="month">$3,127</b><span>Last 30 days</span></div>
+          <div><b id="mrr">$1,864</b><span>MRR</span></div>
+        </div>
+        <ul class="sales" id="sales">
+          <li><span>Maya R.</span><em>5m ago</em><b>$9</b></li>
+          <li><span>jonas@studio.dev</span><em>45m ago</em><b>$29</b></li>
+          <li><span>Priya K.</span><em>1h ago</em><b>$9</b></li>
+        </ul>
+        <div class="label">Claude limits</div>
+        <div class="limit"><span>This session</span><b id="sessPct">64%</b></div>
+        <div class="meter"><i id="sess" style="width:64%"></i></div>
+        <div class="limit"><span>This week</span><b>38%</b></div>
+        <div class="meter"><i style="width:38%"></i></div>
+        <div class="label">GitHub</div>
+        <div class="stats">
+          <div><b id="stars">1,284</b><span>Stars, +12 today</span></div>
+          <div><b>342</b><span>Followers</span></div>
+        </div>
+      </div>
+      <div class="toast" id="toast"><b>New sale: $9</b><span id="toastWho">Alex M.</span></div>
+      <button class="sound" id="sound" aria-pressed="false">Sound off</button>
+    </div>
+  </section>
+
+  <section class="features">
+    <article>
+      <h3>Cha-ching</h3>
+      <p>Every new Stripe payment plays a short cha-ching and shows a notification with the amount and the buyer.</p>
+    </article>
+    <article>
+      <h3>Today, 30 days, MRR</h3>
+      <p>Pick what the menu bar shows. The panel has all three, plus your latest sales. Refunds are already taken off.</p>
+    </article>
+    <article>
+      <h3>Claude limits</h3>
+      <p>See how much of your session and weekly Claude limits you've used, and when they reset, without opening a terminal.</p>
+    </article>
+    <article>
+      <h3>GitHub stars</h3>
+      <p>Total stars across your repos or your org, followers, and how many stars you got today.</p>
+    </article>
+    <article>
+      <h3>Private by design</h3>
+      <p>Your Stripe key stays in your Mac's Keychain. Tillbar talks straight to Stripe, Anthropic and GitHub. No server of ours sees your numbers.</p>
+    </article>
+    <article>
+      <h3>Tiny and native</h3>
+      <p>Written in Swift. A few megabytes, almost no memory, and no Electron.</p>
+    </article>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="card">
+      <div class="price">$9 <span>once</span></div>
+      <ul>
+        <li>Every feature, every update</li>
+        <li>Use it on up to 3 Macs</li>
+        <li>14-day money-back guarantee</li>
+        <li>Try it free with demo numbers first</li>
+      </ul>
+      <a class="btn" data-buy href="#">Buy Tillbar</a>
+      <p class="fine">Payments and tax handled by Polar.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Tillbar</span>
+  <nav><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="mailto:hollowbitstudio@gmail.com">Support</a></nav>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
