@@ -113,3 +113,6 @@ dl { width: 100%; margin: 22px 0 28px !important; flex: 1; } dl div { display: f
 @media (max-width: 720px) { .bar-in { gap: 14px; } .clock, .bar-hb span { display: none; } .bar nav { gap: 13px; } .lead { font-size: 18px; } }
 @media (max-width: 400px) { .bar nav a:last-child { display: none; } .seg button { padding: 13px 16px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.btn.soon, .btn.soon:hover { background: transparent; color: inherit; border: 1.5px dashed currentColor; cursor: default; }
+.price .btn.soon:not(.alt), .price .btn.soon:not(.alt):hover { background: transparent; color: #fff; border-color: currentColor; }

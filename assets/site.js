@@ -1,6 +1,12 @@
 // Links come from config.js, so changing the checkout is one edit.
 const cfg = window.TILLBAR || {};
-document.querySelectorAll('[data-buy]').forEach(a => { if (cfg.buyUrl) a.href = cfg.buyUrl; });
+document.querySelectorAll('[data-buy]').forEach(a => {
+  if (cfg.salesOpen) { a.href = cfg.buyUrl; return; }
+  // Not on sale yet: say so instead of sending people to a checkout that can't take payment.
+  const s = document.createElement('span');
+  s.className = 'btn soon'; s.textContent = 'On sale soon, $9';
+  a.replaceWith(s);
+});
 document.querySelectorAll('[data-download]').forEach(a => { if (cfg.downloadUrl) a.href = cfg.downloadUrl; });
 const $ = id => document.getElementById(id);
 const tick = () => { $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }); };
