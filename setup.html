@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Tillbar</title>
+<meta name="description" content="Open Tillbar, connect Stripe with a read-only key, then add your Claude limits and GitHub stars.">
+<link rel="canonical" href="https://hollowbit.dev/tillbar/setup.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hollowbit.dev/tillbar/setup.html">
+<meta property="og:title" content="Set up Tillbar">
+<meta property="og:description" content="Open Tillbar, connect Stripe with a read-only key, then add your Claude limits and GitHub stars.">
+<meta property="og:image" content="https://hollowbit.dev/tillbar/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon-256.png">
+<link rel="preload" href="assets/MonaSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-brand" href="./"><img src="assets/icon-256.png" width="20" height="20" alt="">Tillbar</a>
+    <nav aria-label="Main"><a href="setup.html" aria-current="page">Set up</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a></nav>
+    <a class="bar-hb" href="https://hollowbit.dev/" aria-label="By Hollowbit Studio"><img src="assets/hollowbit.svg" width="16" height="16" alt=""><span>By Hollowbit Studio</span></a>
+    <div class="bar-right">
+      <a class="till" href="./" aria-label="Tillbar demo on the home page"><i class="bars"></i><span>$142</span></a>
+      <span class="clock" id="clock"></span>
+    </div>
+  </div>
+</header>
+<main id="main" class="text">
+<h1>Set up Tillbar</h1>
+<p class="lead">You can try everything with demo numbers before you buy.</p>
+<ol class="steps">
+<li><h2>Open it</h2><p>Download Tillbar and move it to Applications. It isn't notarized by Apple yet, so macOS will warn you. Click <b>Done</b>, go to <b>System Settings, Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</p><p>Tillbar lives in the menu bar, so there's no window or Dock icon.</p></li>
+<li><h2>Connect Stripe</h2><p>Create a <b>restricted key</b> in Stripe that can only read <b>Charges</b> and <b>Subscriptions</b>, then paste it into Tillbar's settings. Tillbar can't move money with it.</p></li>
+<li><h2>Add Claude and GitHub, if you want them</h2><p>Click <b>Connect Claude</b> and allow access to the login Claude Code saved. For stars, type your GitHub username.</p></li>
+</ol>
+<p class="actions"><a class="btn" data-download href="#">Download Tillbar</a><a class="btn alt" data-buy href="#">Buy for $9</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Tillbar</b> is a paid app by <a href="https://hollowbit.dev/">Hollowbit Studio</a>. It's separate from Hollowbit's free apps.</p>
+    <nav aria-label="Footer"><a href="setup.html">Set up</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="mailto:hollowbitstudio@gmail.com">Support</a><a href="https://hollowbit.dev/">Hollowbit's free apps</a></nav>
+    <p class="small">© 2026 Hollowbit Studio</p>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

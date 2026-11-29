@@ -3,36 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy · Tillbar</title>
+<title>Tillbar privacy</title>
+<meta name="description" content="What Tillbar stores on your Mac and which services it talks to.">
+<link rel="canonical" href="https://hollowbit.dev/tillbar/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hollowbit.dev/tillbar/privacy.html">
+<meta property="og:title" content="Tillbar privacy">
+<meta property="og:description" content="What Tillbar stores on your Mac and which services it talks to.">
+<meta property="og:image" content="https://hollowbit.dev/tillbar/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/icon-256.png">
+<link rel="preload" href="assets/MonaSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="./"><img src="assets/icon-256.png" alt=""> Tillbar</a>
-  <nav><a href="faq.html">FAQ</a><a href="./#pricing">Pricing</a><a class="btn small" data-buy href="#">Buy, $9</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-brand" href="./"><img src="assets/icon-256.png" width="20" height="20" alt="">Tillbar</a>
+    <nav aria-label="Main"><a href="setup.html">Set up</a><a href="faq.html">FAQ</a><a href="privacy.html" aria-current="page">Privacy</a></nav>
+    <a class="bar-hb" href="https://hollowbit.dev/" aria-label="By Hollowbit Studio"><img src="assets/hollowbit.svg" width="16" height="16" alt=""><span>By Hollowbit Studio</span></a>
+    <div class="bar-right">
+      <a class="till" href="./" aria-label="Tillbar demo on the home page"><i class="bars"></i><span>$142</span></a>
+      <span class="clock" id="clock"></span>
+    </div>
+  </div>
 </header>
-<main class="page">
+<main id="main" class="text">
 <h1>Privacy</h1>
-<p>Short version: your numbers never touch a server of ours.</p>
-
-<h2>What Tillbar stores</h2>
-<p>Your Stripe key and license key are kept in your Mac's Keychain. Settings like your GitHub username are kept in the app's preferences on your Mac.</p>
-
-<h2>Who Tillbar talks to</h2>
-<ul>
-<li><b>Stripe</b> (api.stripe.com), to read your charges and subscriptions.</li>
-<li><b>Anthropic</b> (api.anthropic.com), to read your Claude plan usage, if turned on.</li>
-<li><b>GitHub</b> (api.github.com), to read public star and follower counts.</li>
-<li><b>Polar</b> (polar.sh), to check your license key.</li>
-</ul>
-
-<h2>What we collect</h2>
-<p>Nothing from the app. No analytics, no tracking. When you buy, Polar handles the payment and shares your email with us so we can help with your license.</p>
+<p class="lead">Your sales numbers never touch a server of ours.</p>
+<h2>What stays on your Mac</h2><p>Your Stripe key and license key are kept in your Mac's Keychain. Settings like your GitHub username are kept in the app's preferences.</p>
+<h2>Who Tillbar talks to</h2><ul><li><b>Stripe</b>, to read your charges and subscriptions.</li><li><b>Anthropic</b>, to read your Claude usage, if it's turned on.</li><li><b>GitHub</b>, to read public star and follower counts.</li><li><b>Polar</b>, to check your license key.</li></ul>
+<h2>What we collect</h2><p>Nothing from the app. There's no analytics or tracking in it. When you buy, Polar handles the payment and shares your email with us so we can help with your license.</p>
+<h2>Your Hollowbit apps</h2><p>Tillbar doesn't share anything with Hollowbit's free apps.</p>
 </main>
-<footer>
-  <span>© 2026 Tillbar</span>
-  <nav><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="mailto:hollowbitstudio@gmail.com">Support</a></nav>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Tillbar</b> is a paid app by <a href="https://hollowbit.dev/">Hollowbit Studio</a>. It's separate from Hollowbit's free apps.</p>
+    <nav aria-label="Footer"><a href="setup.html">Set up</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="mailto:hollowbitstudio@gmail.com">Support</a><a href="https://hollowbit.dev/">Hollowbit's free apps</a></nav>
+    <p class="small">© 2026 Hollowbit Studio</p>
+  </div>
 </footer>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>

@@ -3,120 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tillbar: your revenue in the Mac menu bar</title>
-<meta name="description" content="Tillbar puts today's Stripe revenue, your Claude limits and your GitHub stars in the Mac menu bar, with a cha-ching on every sale. $9 once.">
-<meta property="og:title" content="Tillbar: your revenue in the Mac menu bar">
-<meta property="og:description" content="Today's revenue, MRR, Claude limits and GitHub stars, one glance away. A cha-ching on every sale. $9 once.">
+<title>Tillbar: your revenue, next to the clock</title>
+<meta name="description" content="See today's Stripe revenue in your Mac menu bar and hear every sale. Claude limits and GitHub stars are one click away. $9 once.">
+<link rel="canonical" href="https://hollowbit.dev/tillbar/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hollowbit.dev/tillbar/">
+<meta property="og:title" content="Tillbar: your revenue, next to the clock">
+<meta property="og:description" content="See today's Stripe revenue in your Mac menu bar and hear every sale. Claude limits and GitHub stars are one click away. $9 once.">
 <meta property="og:image" content="https://hollowbit.dev/tillbar/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/icon-256.png">
+<link rel="preload" href="assets/MonaSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="./"><img src="assets/icon-256.png" alt=""> Tillbar</a>
-  <nav>
-    <a href="faq.html">FAQ</a>
-    <a href="#pricing">Pricing</a>
-    <a class="btn small" data-buy href="#">Buy, $9</a>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-brand" href="./"><img src="assets/icon-256.png" width="20" height="20" alt="">Tillbar</a>
+    <nav aria-label="Main"><a href="setup.html">Set up</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a></nav>
+    <a class="bar-hb" href="https://hollowbit.dev/" aria-label="By Hollowbit Studio"><img src="assets/hollowbit.svg" width="16" height="16" alt=""><span>By Hollowbit Studio</span></a>
+    <div class="bar-right">
+      <button class="till" id="till" type="button" aria-expanded="true" aria-controls="panel" aria-label="Show or hide the Tillbar panel"><i class="bars"></i><span id="tillValue">$142</span></button>
+      <span class="clock" id="clock"></span>
+    </div>
+  </div>
 </header>
-
-<main>
-  <section class="hero">
-    <h1>Your revenue,<br>in the menu bar.</h1>
-    <p class="lead">Tillbar shows today's Stripe revenue next to your clock, and plays a cha-ching every time someone pays you. Your Claude limits and GitHub stars are one click away.</p>
-    <div class="cta">
-      <a class="btn" data-buy href="#">Buy Tillbar for $9</a>
-      <a class="btn ghost" data-download href="#">Download</a>
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1>Your revenue, next to the clock.</h1>
+      <p class="lead">Tillbar puts today's Stripe sales in your Mac menu bar and rings when someone pays you. Click it for your Claude limits and GitHub stars.</p>
+      <div class="actions"><a class="btn" data-buy href="#price">Buy Tillbar for $9</a><a class="btn alt" data-download href="#price">Try it with demo numbers</a></div>
+      <p class="need">Pay once, use it on 3 Macs. Needs an Apple silicon Mac with macOS 14 or later.</p>
     </div>
-    <p class="fine">One-time payment · up to 3 Macs · macOS 14 or later · 14-day refund</p>
-
-    <!-- Live demo: a fake menu bar and the real panel layout -->
-    <div class="stage" aria-label="Animated demo of Tillbar">
-      <div class="menubar">
-        <span class="apple"></span><b>Finder</b><span>File</span><span>Edit</span><span>View</span>
-        <div class="right">
-          <span class="till" id="till"><i class="bars"></i><span id="tillValue">$142</span></span>
-          <span>Wi‑Fi</span><span id="clock">21:40</span>
-        </div>
-      </div>
+    <div class="hero-demo">
       <div class="panel" id="panel">
-        <div class="label">Revenue</div>
-        <div class="big" id="today">$142</div>
-        <div class="muted">today</div>
-        <div class="stats">
-          <div><b id="month">$3,127</b><span>Last 30 days</span></div>
-          <div><b id="mrr">$1,864</b><span>MRR</span></div>
-        </div>
-        <ul class="sales" id="sales">
-          <li><span>Maya R.</span><em>5m ago</em><b>$9</b></li>
-          <li><span>jonas@studio.dev</span><em>45m ago</em><b>$29</b></li>
-          <li><span>Priya K.</span><em>1h ago</em><b>$9</b></li>
-        </ul>
-        <div class="label">Claude limits</div>
-        <div class="limit"><span>This session</span><b id="sessPct">64%</b></div>
-        <div class="meter"><i id="sess" style="width:64%"></i></div>
-        <div class="limit"><span>This week</span><b>38%</b></div>
-        <div class="meter"><i style="width:38%"></i></div>
-        <div class="label">GitHub</div>
-        <div class="stats">
-          <div><b id="stars">1,284</b><span>Stars, +12 today</span></div>
-          <div><b>342</b><span>Followers</span></div>
-        </div>
+        <h2>Revenue</h2>
+        <p class="big" id="today">$142</p><p class="dim" id="todayLabel">today</p>
+        <div class="tiles"><div><b id="month">$3,127</b><span>Last 30 days</span></div><div><b id="mrr">$1,864</b><span>MRR</span></div></div>
+        <ul class="sales" id="sales"><li><span>Maya R.</span><em>5m ago</em><b>$9</b></li><li><span>jonas@studio.dev</span><em>45m ago</em><b>$29</b></li><li><span>Priya K.</span><em>1h ago</em><b>$9</b></li></ul>
+        <h2>Claude limits</h2>
+        <p class="pair"><span>This session</span><b>64%</b></p><div class="meter"><i style="width:64%"></i></div>
+        <p class="pair"><span>This week</span><b>38%</b></p><div class="meter"><i style="width:38%"></i></div>
+        <h2>GitHub</h2>
+        <div class="tiles"><div><b>1,284</b><span>Stars, +12 today</span></div><div><b>342</b><span>Followers</span></div></div>
       </div>
-      <div class="toast" id="toast"><b>New sale: $9</b><span id="toastWho">Alex M.</span></div>
-      <button class="sound" id="sound" aria-pressed="false">Sound off</button>
+      <div class="demo-row"><button class="ring" id="ring" type="button">Make a sale</button><span>Demo numbers. Plays a sound.</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="features">
-    <article>
-      <h3>Cha-ching</h3>
-      <p>Every new Stripe payment plays a short cha-ching and shows a notification with the amount and the buyer.</p>
-    </article>
-    <article>
-      <h3>Today, 30 days, MRR</h3>
-      <p>Pick what the menu bar shows. The panel has all three, plus your latest sales. Refunds are already taken off.</p>
-    </article>
-    <article>
-      <h3>Claude limits</h3>
-      <p>See how much of your session and weekly Claude limits you've used, and when they reset, without opening a terminal.</p>
-    </article>
-    <article>
-      <h3>GitHub stars</h3>
-      <p>Total stars across your repos or your org, followers, and how many stars you got today.</p>
-    </article>
-    <article>
-      <h3>Private by design</h3>
-      <p>Your Stripe key stays in your Mac's Keychain. Tillbar talks straight to Stripe, Anthropic and GitHub. No server of ours sees your numbers.</p>
-    </article>
-    <article>
-      <h3>Tiny and native</h3>
-      <p>Written in Swift. A few megabytes, almost no memory, and no Electron.</p>
-    </article>
-  </section>
+<section class="wrap rows" aria-label="What Tillbar does">
+  <div class="row"><div><h2>Hear every sale</h2><p>A new payment plays a short cha-ching and shows the amount and who paid. You can turn the sound off.</p></div>
+    <div class="show"><div class="note" id="note"><img src="assets/icon-256.png" width="38" height="38" alt=""><p><b id="noteTitle">New sale: $9</b><span id="noteWho">Alex M.</span></p></div></div></div>
+  <div class="row"><div><h2>Pick the number you care about</h2><p>Put today, the last 30 days or MRR next to the clock. Refunds are already taken off your sales. Try it and watch the top of this page.</p></div>
+    <div class="show"><div class="seg" role="group" aria-label="Number shown in the menu bar"><button type="button" data-metric="today" aria-pressed="true">Today</button><button type="button" data-metric="month" aria-pressed="false">30 days</button><button type="button" data-metric="mrr" aria-pressed="false">MRR</button></div></div></div>
+  <div class="row"><div><h2>Know how much Claude you have left</h2><p>See your session and weekly limits, and when they reset, without opening a terminal.</p></div>
+    <div class="show"><div class="limits"><p class="pair"><span>This session</span><b>64%</b></p><div class="meter"><i style="width:64%"></i></div><p class="dim">Resets in 1h 29m</p><p class="pair"><span>This week</span><b>38%</b></p><div class="meter"><i style="width:38%"></i></div><p class="dim">Resets in 3d 4h</p></div></div></div>
+  <div class="row"><div><h2>Watch your stars</h2><p>Total GitHub stars across your account, your followers, and how many stars you gained today.</p></div>
+    <div class="show"><p class="star-count">1,284 <span>stars, 12 of them today</span></p></div></div>
+</section>
 
-  <section class="pricing" id="pricing">
-    <div class="card">
-      <div class="price">$9 <span>once</span></div>
-      <ul>
-        <li>Every feature, every update</li>
-        <li>Use it on up to 3 Macs</li>
-        <li>14-day money-back guarantee</li>
-        <li>Try it free with demo numbers first</li>
-      </ul>
-      <a class="btn" data-buy href="#">Buy Tillbar</a>
-      <p class="fine">Payments and tax handled by Polar.</p>
+<section class="split" aria-labelledby="split-h">
+  <div class="wrap">
+    <h2 id="split-h">Tillbar is paid. Hollowbit's apps are free.</h2>
+    <p class="split-lead">Hollowbit Studio makes both, but they're separate. You don't need Tillbar to use any Hollowbit app, and buying it doesn't unlock anything in them.</p>
+    <div class="cols">
+      <div class="col"><img class="col-icon" src="assets/icon-256.png" width="56" height="56" alt=""><h3>Tillbar</h3><p>One menu bar app for people who sell with Stripe.</p><dl><div><dt>Price</dt><dd>$9 once</dd></div><div><dt>Works on</dt><dd>Apple silicon Macs</dd></div><div><dt>Try first</dt><dd>Yes, with demo numbers</dd></div></dl><a class="btn" data-buy href="#price">Buy Tillbar for $9</a></div>
+      <div class="col"><div class="icons"><img src="assets/apps/pause-anything.png" width="40" height="40" alt="Pause Anything" title="Pause Anything" loading="lazy"><img src="assets/apps/dropexe.png" width="40" height="40" alt="DropExe" title="DropExe" loading="lazy"><img src="assets/apps/melodyshaper.png" width="40" height="40" alt="Melodyshaper" title="Melodyshaper" loading="lazy"><img src="assets/apps/clipshaper.png" width="40" height="40" alt="Clipshaper" title="Clipshaper" loading="lazy"><img src="assets/apps/lightshaper.png" width="40" height="40" alt="Lightshaper" title="Lightshaper" loading="lazy"><img src="assets/apps/moveshaper.png" width="40" height="40" alt="Moveshaper" title="Moveshaper" loading="lazy"><img src="assets/apps/fileshaper.png" width="40" height="40" alt="Fileshaper" title="Fileshaper" loading="lazy"><img src="assets/apps/captionshaper.png" width="40" height="40" alt="Captionshaper" title="Captionshaper" loading="lazy"><img src="assets/apps/diskshaper.png" width="40" height="40" alt="Diskshaper" title="Diskshaper" loading="lazy"><img src="assets/apps/writeshaper.png" width="40" height="40" alt="Writeshaper" title="Writeshaper" loading="lazy"><img src="assets/apps/startshaper.png" width="40" height="40" alt="Startshaper" title="Startshaper" loading="lazy"></div><h3>Hollowbit's free apps</h3><p>11 separate apps for files, photos, music, games and more.</p><dl><div><dt>Price</dt><dd>Free</dd></div><div><dt>Works on</dt><dd>Mac, and many on Windows</dd></div><div><dt>Account</dt><dd>None needed</dd></div></dl><a class="btn alt" href="https://hollowbit.dev/">See the free apps</a></div>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap price-in">
+    <div><h2>$9, once.</h2><p>Every feature and every update, on up to 3 Macs. If it's not for you, get your money back within 14 days.</p></div>
+    <div class="price-go"><a class="btn" data-buy href="#">Buy Tillbar for $9</a><a class="btn alt" data-download href="#">Try it with demo numbers</a><p>Polar handles payment and tax. Tillbar isn't notarized by Apple yet, so <a href="setup.html">opening it takes one extra step</a>.</p></div>
+  </div>
+</section>
 </main>
-
-<footer>
-  <span>© 2026 Tillbar</span>
-  <nav><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="mailto:hollowbitstudio@gmail.com">Support</a></nav>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Tillbar</b> is a paid app by <a href="https://hollowbit.dev/">Hollowbit Studio</a>. It's separate from Hollowbit's free apps.</p>
+    <nav aria-label="Footer"><a href="setup.html">Set up</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="mailto:hollowbitstudio@gmail.com">Support</a><a href="https://hollowbit.dev/">Hollowbit's free apps</a></nav>
+    <p class="small">© 2026 Hollowbit Studio</p>
+  </div>
 </footer>
-
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
 </body>
